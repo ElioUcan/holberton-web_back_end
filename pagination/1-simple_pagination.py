@@ -46,6 +46,3 @@ class Server:
                  return []
             else:
                  return ds[start:end]
-
-
-
