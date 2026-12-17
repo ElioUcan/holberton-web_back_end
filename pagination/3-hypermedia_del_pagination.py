@@ -52,8 +52,3 @@ class Server:
             "page_size": page_size,
             "next_index": next,
         }
-
-
-server = Server()
-
-print(server.get_hyper_index(index=3000000000, page_size=2))
