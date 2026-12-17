@@ -1,4 +1,4 @@
-// process 
+// list all DBs 
 db.adminCommand(
     {
         listDatabases: 1
