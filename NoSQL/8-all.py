@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 def list_all(mongo_collection):
-    cursor = mongo_collection.find()
-    if cursor is None:
+    cursor = list(mongo_collection.find())
+    if cursor == []:
         return []
-    return list(cursor)
+    return cursor
