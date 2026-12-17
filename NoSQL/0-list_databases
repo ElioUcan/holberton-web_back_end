@@ -1,6 +1,3 @@
-// list all DBs 
-db.adminCommand(
-    {
-        listDatabases: 1
-    }
-)
+// list all DBs
+show dbs
+
