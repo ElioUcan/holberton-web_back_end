@@ -38,22 +38,18 @@ class Server:
         return self.__indexed_dataset
 
     def get_hyper_index(self, index: int = None, page_size: int = 10) -> dict:
+        """Gets the hyper of the indexed dataset"""
         ds = self.indexed_dataset()
         data = []
         next = index
-        max_key = 0
-        for dic in ds:
-            if dic is not None:
-                max_key+=1
-    
-        assert index <= max_key and index > 0, "Index is out of range"
-        while len(data) < page_size and next < max_key:
+        assert index <= len(ds) and index > 0, "Index is out of range"
+        while len(data) < page_size and next < len(ds):
             if next in ds:
                 data.append(ds[next])
             next += 1
         return {
             "index": index,
             "data": data,
-            "page_size": page_size,
+            "page_size": len(data),
             "next_index": next,
         }
