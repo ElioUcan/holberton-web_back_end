@@ -48,9 +48,9 @@ class Server:
             next += 1
         return {
             "index": index,
-            "next_index": next,
-            "page_size": page_size,
             "data": data,
+            "page_size": page_size,
+            "next_index": next,
         }
 
 
