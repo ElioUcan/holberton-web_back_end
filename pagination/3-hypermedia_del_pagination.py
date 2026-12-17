@@ -41,7 +41,7 @@ class Server:
         ds = self.indexed_dataset()
         data = []
         next = index
-        assert index < len(ds), "Index is out of range"
+        assert index <= len(ds), "Index is out of range"
         while len(data) < page_size and next < len(ds):
             if next in ds:
                 data.append(ds[next])
