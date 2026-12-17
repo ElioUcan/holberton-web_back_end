@@ -41,8 +41,13 @@ class Server:
         ds = self.indexed_dataset()
         data = []
         next = index
-        assert index <= len(ds), "Index is out of range"
-        while len(data) < page_size and next < len(ds):
+        max_key = 0
+        for dic in ds:
+            if dic is not None:
+                max_key+=1
+    
+        assert index <= max_key and index > 0, "Index is out of range"
+        while len(data) < page_size and next < max_key:
             if next in ds:
                 data.append(ds[next])
             next += 1
