@@ -40,37 +40,34 @@ class Server:
         return self.__dataset
 
     def get_page(self, page: int = 1, page_size: int = 10) -> List[List]:
-        assert page > 0 and page_size > 0, (
-            "page and page_size must be greater than 0"
-        )
+        """Gets the current page data"""
         assert isinstance(page, int) and isinstance(page_size, int), (
             "page and page_size must be an integer"
         )
+        assert page > 0 and page_size > 0, (
+            "page and page_size must be greater than 0"
+        )
+
         start, end = index_range(page=page, page_size=page_size)
         ds = self.dataset()
-        if end > len(ds):
+        if start > len(ds):
             return []
         else:
             return ds[start:end]
 
     def get_hyper(self, page: int = 1, page_size: int = 10) -> dict:
+        """Sends the hyper for the requested page and page_size"""
         ds = self.dataset()
         data = self.get_page(page, page_size)
-        start, end = index_range(page, page_size)
-        print(start, end)
         prev_page = page - 1
         next_page = page + 1
+        total_pages = math.ceil(len(ds) / page_size)
 
         return {
-            "page_size": page_size,
+            "page_size": len(data),
             "page": page,
             "data": data,
-            "next_page": next_page if ds[next_page] is not None else None,
+            "next_page": next_page if next_page <= total_pages else None,
             "prev_page": prev_page if prev_page > 0 else None,
-            "total_pages": int(len(ds) / page_size),
+            "total_pages": total_pages,
         }
-
-
-server = Server()
-
-print(server.get_hyper(2427, 8))  # Este es el limite seguir mañana
