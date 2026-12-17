@@ -1,4 +1,5 @@
 // Deletes all documents with name equal to Holberton school
 db.school.delete(
 {name: "Holberton school"}
+{multi: true}
 )
