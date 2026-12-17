@@ -56,4 +56,4 @@ class Server:
 
 server = Server()
 
-print(server.get_hyper_index(index=3, page_size=2))
+print(server.get_hyper_index(index=3000000000, page_size=2))
