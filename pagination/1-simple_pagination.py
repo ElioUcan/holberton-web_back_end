@@ -40,15 +40,17 @@ class Server:
         return self.__dataset
 
     def get_page(self, page: int = 1, page_size: int = 10) -> List[List]:
-        assert page > 0 and page_size > 0, (
-            "page and page_size must be greater than 0"
-        )
+        """Gets the current page data"""
         assert isinstance(page, int) and isinstance(page_size, int), (
             "page and page_size must be an integer"
         )
+        assert page > 0 and page_size > 0, (
+            "page and page_size must be greater than 0"
+        )
+
         start, end = index_range(page=page, page_size=page_size)
         ds = self.dataset()
-        if end > len(ds):
+        if start > len(ds):
             return []
         else:
             return ds[start:end]
