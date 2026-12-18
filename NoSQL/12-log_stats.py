@@ -12,22 +12,18 @@ def main():
     client = MongoClient("localhost", 27017)
     db = client.logs
     collection = db.nginx
-
-    count_documents = collection.count()
-    count_get = collection.count_documents({"method": "GET"})
-    count_post = collection.count_documents{"method": "POST"})
-    count_put = collection.count_documents({"method": "PUT"})
-    count_patch = collection.count_documents({"method": "PATCH"})
-    count_delete = collection.count_documents({"method": "DELETE"})
-    count_get_path = collection.count_documents({"method": "GET", "path": "/status"})
-
-    print(f"{count_documents} logs")
-    print(f"""Methods:
-    \tmethod GET: {count_get}
-    \tmethod POST: {count_post}
-    \tmethod PUT: {count_put}
-    \tmethod PATCH: {count_patch}
-    \tmethod DELETE: {count_delete}""")
+    methods = ["GET", "POST", "PUT", "PATCH", "DELETE"]
+    count_all = collection.count()
+    count_get_path = collection.count_documents(
+        {"method": "GET", "path": "/status"}
+    )
+    print(f"{count_all} logs")
+    print("Methods")
+    for method in methods:
+        print(
+            f"\tmethod: {method}: "
+            f"{collection.count_documents({'method': method})}"
+        )
     print(f"{count_get_path} status check")
 
 
