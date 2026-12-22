@@ -3,6 +3,6 @@ export default class ClassRoom{
     this.maxStudentsSize = maxStudentsSize;
   }
   _maxStudentsSize(){
-    return this.maxStudentsSize;
+    console.log(this.maxStudentsSize);
   }
 }
