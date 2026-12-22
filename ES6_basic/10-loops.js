@@ -1,7 +1,7 @@
 export default function appendToEachArrayValue(array, appendString) {
-  array2 = []
+  const array2 = [];
   for (const value of array) {
-    array2.push(value)
+    array2.push(value);
   }
 
   return array2;
