@@ -1,3 +1,3 @@
-export default function returinHowManyArguments(...ManyArgs){
+export default function returnHowManyArguments(...manyArgs) {
   return ManyArgs.length;
 }
