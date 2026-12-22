@@ -1,7 +1,7 @@
 export default function createReportObject(employeesList) {
   const ans = {
     getNumberOfDepartments(employeesList) {
-      employeesList.keys.length;
+      return employeesList.keys.length;
     },
     allEmployees: employeesList,
   };
