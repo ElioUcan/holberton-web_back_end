@@ -1,4 +1,4 @@
-import classRoom from ./0-classroom.js
+import classRoom from './0-classroom.js'
 
 export function initializeRooms() {
   const numbers = [19, 20, 34];
