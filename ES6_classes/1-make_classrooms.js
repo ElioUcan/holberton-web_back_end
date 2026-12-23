@@ -1,6 +1,6 @@
-import ClassRoom from './0-classroom.js';
+import ClassRoom from './0-classroom';
 
-export function initializeRooms() {
+export default function initializeRooms() {
   const numbers = [19, 20, 34];
   const ans = [];
   for (const number of numbers) {
