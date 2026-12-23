@@ -4,8 +4,8 @@ import Building from './5-building'
 
 class SkyHighBuilding extends Building{
   constructor(sqft, floors){
-    this._floors = floors;
     super(sqft);
+    this._floors = floors;
   };
   get sqft(){ return  this._floors; };
 
@@ -14,3 +14,9 @@ class SkyHighBuilding extends Building{
   };
 
 };
+
+
+const building = new SkyHighBuilding(140, 60);
+console.log(building.sqft);
+console.log(building.floors);
+console.log(building.evacuationWarningMessage());
