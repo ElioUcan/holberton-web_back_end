@@ -1,5 +1,5 @@
 export default function getListStudentIds(array) {
-  if (array.isArray === false) {
+  if (Array.isArray(array) === false) {
     return [];
   }
 
