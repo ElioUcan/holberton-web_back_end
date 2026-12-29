@@ -1,0 +1,7 @@
+import getListStudents from "./0-get_list_students.js";
+export default function getStudentIdsSum(array){
+  return array.reduce((acc, n) => acc + n, 0);
+}
+const value = getStudentIdsSum(students);
+
+console.log(value);
