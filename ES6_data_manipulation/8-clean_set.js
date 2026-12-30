@@ -1,9 +1,9 @@
 export default function cleanSet(set, startString){
-  const length = startString.length;
-  let s = []
   if (typeof startString === 'undefined'){
     return '';
   }
+  let s = []
+  const length = startString.length;
   if (length === 0) {
     return '';
   }
