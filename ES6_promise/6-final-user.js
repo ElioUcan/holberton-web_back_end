@@ -8,6 +8,7 @@ export default function handleProfileSignup(firstName, lastName, fileName){
         f.value = f.reason;
         delete f.reason;
       }
+      return f;
     });
   })
 }
