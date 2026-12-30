@@ -3,4 +3,3 @@ export default function uploadPhoto(fileName){
     return reject(new Error(`${fileName} cannot be processed`));
   })
 }
-console.log(uploadPhoto('guillaume.jpg'));
