@@ -3,5 +3,3 @@ export default function getResponseFromAPI(){
     resolve (true);
   });
 }
-const response = getResponseFromAPI();
-console.log(response instanceof Promise);
