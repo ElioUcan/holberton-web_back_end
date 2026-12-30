@@ -4,7 +4,7 @@ export default function cleanSet(set, startString){
   if (typeof startString === 'undefined'){
     return '';
   }
-  if (length === 0 || ){
+  if (length === 0) {
     return '';
   }
   for (let str of set){
