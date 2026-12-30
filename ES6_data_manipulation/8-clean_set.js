@@ -1,7 +1,10 @@
 export default function cleanSet(set, startString){
   const length = startString.length;
   let s = []
-  if (length === 0){
+  if (typeof startString === 'undefined'){
+    return '';
+  }
+  if (length === 0 || ){
     return '';
   }
   for (let str of set){
